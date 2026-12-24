@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/agrova_data.dart';
 import '../models/tradition_models.dart';
+import 'indian_farming_screen.dart';
 import 'tradition_detail_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -53,6 +54,24 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                     height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  color: theme.colorScheme.primaryContainer,
+                  child: ListTile(
+                    leading: const Icon(Icons.menu_book_rounded),
+                    title: const Text(
+                      'Traditional Indian Farming Guide',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text('Simple methods & examples for students'),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const IndianFarmingScreen(),
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
