@@ -25,15 +25,24 @@ class HomeScreen extends StatelessWidget {
       slivers: [
         SliverAppBar(
           floating: true,
-          title: const Row(
+          title: Row(
             children: [
-              CircleAvatar(
-                radius: 16,
-                backgroundColor: Color(0xFF2E6F40),
-                child: Icon(Icons.spa_rounded, size: 18, color: Colors.white),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset(
+                  'assets/images/agrova_logo.jpg',
+                  width: 36,
+                  height: 36,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const CircleAvatar(
+                    radius: 18,
+                    backgroundColor: Color(0xFF2E6F40),
+                    child: Icon(Icons.spa_rounded, size: 18, color: Colors.white),
+                  ),
+                ),
               ),
-              SizedBox(width: 10),
-              Text('Agrova'),
+              const SizedBox(width: 10),
+              const Text('Agrova'),
             ],
           ),
           actions: [
