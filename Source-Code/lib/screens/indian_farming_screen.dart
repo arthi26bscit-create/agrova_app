@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/agrova_theme.dart';
+import 'irrigation_screen.dart';
 import 'ploughing_screen.dart';
 import 'sowing_screen.dart';
 
@@ -151,11 +152,14 @@ class IndianFarmingScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          const _CoreMethodTile(
+          _CoreMethodTile(
             icon: Icons.water_drop_rounded,
             title: 'Watering',
             explanation:
                 'Guiding rainwater, well water, or spring water through small channels or bamboo drips straight to plant roots.',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const IrrigationScreen()),
+            ),
           ),
           const SizedBox(height: 22),
           Text(
