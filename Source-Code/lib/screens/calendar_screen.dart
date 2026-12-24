@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/agrova_data.dart';
+import 'pongal_festival_screen.dart';
 import 'tamil_nadu_culture_screen.dart';
 
 class CalendarScreen extends StatelessWidget {
@@ -34,6 +35,24 @@ class CalendarScreen extends StatelessWidget {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => const TamilNaduCultureScreen(),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            color: theme.colorScheme.secondaryContainer,
+            child: ListTile(
+              leading: const Icon(Icons.wb_sunny_rounded),
+              title: const Text(
+                'Pongal Festival',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text('Harvest festival, farmers & traditional celebrations'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const PongalFestivalScreen(),
                 ),
               ),
             ),
