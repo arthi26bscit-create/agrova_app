@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/agrova_theme.dart';
+import 'harvesting_screen.dart';
 import 'irrigation_screen.dart';
 import 'ploughing_screen.dart';
 import 'sowing_screen.dart';
@@ -159,6 +160,16 @@ class IndianFarmingScreen extends StatelessWidget {
                 'Guiding rainwater, well water, or spring water through small channels or bamboo drips straight to plant roots.',
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const IrrigationScreen()),
+            ),
+          ),
+          const SizedBox(height: 8),
+          _CoreMethodTile(
+            icon: Icons.wind_power_rounded,
+            title: 'Harvesting',
+            explanation:
+                'Cutting ripe crops by hand, cleaning grain with the wind, and storing it safely in clay pots.',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const HarvestingScreen()),
             ),
           ),
           const SizedBox(height: 22),
