@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/agrova_data.dart';
 import '../theme/agrova_theme.dart';
+import 'quiz_score_screen.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
@@ -16,6 +17,7 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _submitted = false;
   int _score = 0;
   bool _finished = false;
+  final List<int?> _userAnswers = [];
 
   // Farming activity checklist state
   final List<_ChecklistItem> _checklist = [
@@ -63,6 +65,7 @@ class _QuizScreenState extends State<QuizScreen> {
     final current = AgrovaData.quizQuestions[_index];
     setState(() {
       _submitted = true;
+      _userAnswers.add(_pendingOption);
       if (_pendingOption == current.correctIndex) {
         _score++;
       }
@@ -71,7 +74,15 @@ class _QuizScreenState extends State<QuizScreen> {
 
   void _next() {
     if (_index + 1 >= AgrovaData.quizQuestions.length) {
-      setState(() => _finished = true);
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => QuizScoreScreen(
+            score: _score,
+            userAnswers: List<int?>.from(_userAnswers),
+            onRetry: _restart,
+          ),
+        ),
+      );
     } else {
       setState(() {
         _index++;
@@ -88,6 +99,7 @@ class _QuizScreenState extends State<QuizScreen> {
       _submitted = false;
       _score = 0;
       _finished = false;
+      _userAnswers.clear();
     });
   }
 
