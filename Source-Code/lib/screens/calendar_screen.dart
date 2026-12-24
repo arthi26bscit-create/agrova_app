@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/agrova_data.dart';
+import 'tamil_nadu_culture_screen.dart';
 
 class CalendarScreen extends StatelessWidget {
   const CalendarScreen({super.key});
@@ -17,6 +18,24 @@ class CalendarScreen extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
               height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Card(
+            color: theme.colorScheme.primaryContainer,
+            child: ListTile(
+              leading: const Icon(Icons.temple_hindu_rounded),
+              title: const Text(
+                'Tamil Nadu Farming Culture',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text('Traditional crops, erys & Pongal celebrations'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const TamilNaduCultureScreen(),
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 16),
