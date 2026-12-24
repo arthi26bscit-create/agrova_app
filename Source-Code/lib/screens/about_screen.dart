@@ -99,7 +99,110 @@ class AboutScreen extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 18),
+          Text(
+            'Why Preserve Farming Traditions?',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 10),
+          const _PurposeCard(
+            icon: Icons.eco_rounded,
+            title: 'Eco-Friendly Methods',
+            detail:
+                'Traditional farming protects soil, saves rainwater, and works in harmony with nature without heavy chemicals.',
+          ),
+          const SizedBox(height: 10),
+          const _PurposeCard(
+            icon: Icons.grain_rounded,
+            title: 'Saving Native Seeds',
+            detail:
+                'Ancient rice varieties and hardy millets thrive in local weather and keep our food healthy and diverse.',
+          ),
+          const SizedBox(height: 10),
+          const _PurposeCard(
+            icon: Icons.groups_rounded,
+            title: 'Honoring Farmers & Culture',
+            detail:
+                'Festivals like Pongal and village traditions remind us to respect the farmers who grow our daily food.',
+          ),
+          const SizedBox(height: 18),
+          Card(
+            color: theme.colorScheme.primaryContainer.withValues(alpha: 0.45),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'About This Project',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Agrova is a simple, student-friendly Flutter app designed to teach traditional Indian farming practices and rural culture. It includes guides, Pongal and farming festival pages, image galleries, short farming facts, searchable categories, interactive quizzes with score tracking, and a hands-on activity checklist.',
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+class _PurposeCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String detail;
+
+  const _PurposeCard({
+    required this.icon,
+    required this.title,
+    required this.detail,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(9),
+              decoration: BoxDecoration(
+                color: AgrovaTheme.softSage,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(icon, color: AgrovaTheme.primaryGreen, size: 20),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    detail,
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
