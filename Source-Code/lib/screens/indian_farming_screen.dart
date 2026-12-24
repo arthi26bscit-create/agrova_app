@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/agrova_theme.dart';
+import 'ploughing_screen.dart';
 
 class IndianFarmingScreen extends StatelessWidget {
   const IndianFarmingScreen({super.key});
@@ -129,11 +130,14 @@ class IndianFarmingScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          const _CoreMethodTile(
+          _CoreMethodTile(
             icon: Icons.landscape_rounded,
             title: 'Ploughing',
             explanation:
                 'Loosening the top soil with a wooden plough pulled by oxen so air, water, and roots can move freely.',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const PloughingScreen()),
+            ),
           ),
           const SizedBox(height: 8),
           const _CoreMethodTile(
@@ -226,50 +230,61 @@ class _CoreMethodTile extends StatelessWidget {
   final IconData icon;
   final String title;
   final String explanation;
+  final VoidCallback? onTap;
 
   const _CoreMethodTile({
     required this.icon,
     required this.title,
     required this.explanation,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: AgrovaTheme.softSage,
-                borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AgrovaTheme.softSage,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: AgrovaTheme.primaryGreen, size: 22),
               ),
-              child: Icon(icon, color: AgrovaTheme.primaryGreen, size: 22),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    explanation,
-                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
-                  ),
-                ],
+                    const SizedBox(height: 3),
+                    Text(
+                      explanation,
+                      style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+              if (onTap != null)
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: Icon(Icons.chevron_right_rounded, color: AgrovaTheme.primaryGreen),
+                ),
+            ],
+          ),
         ),
       ),
     );
