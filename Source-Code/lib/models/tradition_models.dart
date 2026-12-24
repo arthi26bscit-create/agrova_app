@@ -13,6 +13,7 @@ class FarmingTradition {
   final IconData icon;
   final Color accentColor;
   final int readMinutes;
+  final String? imagePath;
 
   const FarmingTradition({
     required this.id,
@@ -27,6 +28,7 @@ class FarmingTradition {
     required this.icon,
     required this.accentColor,
     required this.readMinutes,
+    this.imagePath,
   });
 }
 

@@ -33,6 +33,7 @@ class AgrovaData {
       icon: Icons.terrain_rounded,
       accentColor: Color(0xFF2E6F40),
       readMinutes: 4,
+      imagePath: 'assets/images/hero_terraces.jpg',
     ),
     FarmingTradition(
       id: 'zero-budget-compost',
@@ -77,6 +78,7 @@ class AgrovaData {
       icon: Icons.grain_rounded,
       accentColor: Color(0xFFC68B2C),
       readMinutes: 4,
+      imagePath: 'assets/images/heirloom_seeds.jpg',
     ),
     FarmingTradition(
       id: 'bamboo-drip',
@@ -143,6 +145,7 @@ class AgrovaData {
       icon: Icons.wind_power_rounded,
       accentColor: Color(0xFFB85D3B),
       readMinutes: 3,
+      imagePath: 'assets/images/harvest_culture.jpg',
     ),
     FarmingTradition(
       id: 'draft-livestock',

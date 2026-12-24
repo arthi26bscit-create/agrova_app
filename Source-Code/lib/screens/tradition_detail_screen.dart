@@ -54,37 +54,67 @@ class _TraditionDetailScreenState extends State<TraditionDetailScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
-          Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
+          ClipRRect(
+            borderRadius: BorderRadius.circular(22),
+            child: Container(
+              height: t.imagePath != null ? 210 : null,
               color: t.accentColor,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(t.icon, size: 42, color: Colors.white),
-                const SizedBox(height: 14),
-                Text(
-                  t.title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.4,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 6,
-                  children: [
-                    _HeaderInfo(icon: Icons.location_on_outlined, text: t.region),
-                    _HeaderInfo(icon: Icons.calendar_today_outlined, text: t.season),
-                    _HeaderInfo(icon: Icons.schedule_rounded, text: '${t.readMinutes} min read'),
+              child: Stack(
+                fit: t.imagePath != null ? StackFit.expand : StackFit.loose,
+                children: [
+                  if (t.imagePath != null) ...[
+                    Image.asset(
+                      t.imagePath!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                    ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.black.withValues(alpha: 0.1),
+                            Colors.black.withValues(alpha: 0.72),
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
-                ),
-              ],
+                  Padding(
+                    padding: const EdgeInsets.all(22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        if (t.imagePath == null) ...[
+                          Icon(t.icon, size: 42, color: Colors.white),
+                          const SizedBox(height: 14),
+                        ],
+                        Text(
+                          t.title,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.4,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 6,
+                          children: [
+                            _HeaderInfo(icon: Icons.location_on_outlined, text: t.region),
+                            _HeaderInfo(icon: Icons.calendar_today_outlined, text: t.season),
+                            _HeaderInfo(icon: Icons.schedule_rounded, text: '${t.readMinutes} min read'),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 20),
