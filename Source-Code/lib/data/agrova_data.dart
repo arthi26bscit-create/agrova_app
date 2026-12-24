@@ -279,5 +279,41 @@ class AgrovaData {
       explanation:
           'Bamboo drip systems use zero electricity and guide spring water gently to plant roots using renewable local bamboo.',
     ),
+    QuizQuestion(
+      question: 'Which day of Pongal is dedicated to honoring farm cattle?',
+      options: [
+        'Bhogi Pongal',
+        'Thai Pongal',
+        'Mattu Pongal',
+        'Kaanum Pongal',
+      ],
+      correctIndex: 2,
+      explanation:
+          'On Mattu Pongal, farmers bathe, decorate, and feed cows and oxen to thank them for helping plough the fields.',
+    ),
+    QuizQuestion(
+      question: 'What does the Tamil word "Pongal" mean?',
+      options: [
+        'To plant seeds',
+        'To boil over',
+        'To dig a well',
+        'To weave a basket',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Pongal means "to boil over," symbolizing abundance, prosperity, and joy in every farming household.',
+    ),
+    QuizQuestion(
+      question: 'Why are millets like ragi and kambu great for dryland farming?',
+      options: [
+        'They need very little rainwater to grow',
+        'They only grow inside flooded rivers',
+        'They cannot survive in warm weather',
+        'They require electric pumps every day',
+      ],
+      correctIndex: 0,
+      explanation:
+          'Traditional millets are hardy, nutritious grains that thrive in dry regions using very little rainwater.',
+    ),
   ];
 }
