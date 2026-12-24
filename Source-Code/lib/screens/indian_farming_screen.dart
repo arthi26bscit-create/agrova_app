@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/agrova_theme.dart';
 import 'ploughing_screen.dart';
+import 'sowing_screen.dart';
 
 class IndianFarmingScreen extends StatelessWidget {
   const IndianFarmingScreen({super.key});
@@ -140,11 +141,14 @@ class IndianFarmingScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          const _CoreMethodTile(
+          _CoreMethodTile(
             icon: Icons.grain_rounded,
             title: 'Sowing',
             explanation:
                 'Placing healthy local seeds in neat rows or scattering them by hand at the right depth and season.',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const SowingScreen()),
+            ),
           ),
           const SizedBox(height: 8),
           const _CoreMethodTile(
