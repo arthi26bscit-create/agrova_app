@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/agrova_data.dart';
 import '../models/tradition_models.dart';
+import 'categories_screen.dart';
 import 'saved_screen.dart';
 import 'search_screen.dart';
 import 'tradition_detail_screen.dart';
@@ -48,6 +49,18 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
           actions: [
+            IconButton(
+              tooltip: 'Farming categories',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => CategoriesScreen(
+                    savedIds: savedIds,
+                    onToggleSave: onToggleSave,
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.category_outlined),
+            ),
             IconButton(
               tooltip: 'Search Agrova',
               onPressed: () => Navigator.of(context).push(
