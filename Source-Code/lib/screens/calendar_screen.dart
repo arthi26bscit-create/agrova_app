@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/agrova_data.dart';
+import 'activity_checklist_screen.dart';
 import 'farming_facts_screen.dart';
 import 'farming_festivals_screen.dart';
 import 'farming_gallery_screen.dart';
@@ -110,6 +111,24 @@ class CalendarScreen extends StatelessWidget {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => const FarmingFactsScreen(),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            color: theme.colorScheme.secondaryContainer,
+            child: ListTile(
+              leading: const Icon(Icons.checklist_rounded),
+              title: const Text(
+                'Activity Checklist',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text('Simple farming tradition activities to complete'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const ActivityChecklistScreen(),
                 ),
               ),
             ),
