@@ -121,7 +121,42 @@ class IndianFarmingScreen extends StatelessWidget {
             'For thousands of years, Indian farmers have worked with the monsoon rains, rich soil, and local seeds to feed communities across hills, plains, and drylands.',
             style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
+          Text(
+            'Core Farming Methods',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 10),
+          const _CoreMethodTile(
+            icon: Icons.landscape_rounded,
+            title: 'Ploughing',
+            explanation:
+                'Loosening the top soil with a wooden plough pulled by oxen so air, water, and roots can move freely.',
+          ),
+          const SizedBox(height: 8),
+          const _CoreMethodTile(
+            icon: Icons.grain_rounded,
+            title: 'Sowing',
+            explanation:
+                'Placing healthy local seeds in neat rows or scattering them by hand at the right depth and season.',
+          ),
+          const SizedBox(height: 8),
+          const _CoreMethodTile(
+            icon: Icons.water_drop_rounded,
+            title: 'Watering',
+            explanation:
+                'Guiding rainwater, well water, or spring water through small channels or bamboo drips straight to plant roots.',
+          ),
+          const SizedBox(height: 22),
+          Text(
+            'Step-by-Step Guide',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 10),
           ...methods.map(
             (m) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -182,6 +217,60 @@ class IndianFarmingScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _CoreMethodTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String explanation;
+
+  const _CoreMethodTile({
+    required this.icon,
+    required this.title,
+    required this.explanation,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AgrovaTheme.softSage,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, color: AgrovaTheme.primaryGreen, size: 22),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    explanation,
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
