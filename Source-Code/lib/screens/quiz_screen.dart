@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/agrova_data.dart';
+import 'quiz_score_screen.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
@@ -13,12 +14,17 @@ class _QuizScreenState extends State<QuizScreen> {
   int? _selectedOption;
   int _score = 0;
   bool _finished = false;
+  final List<int?> _selectedAnswers = List<int?>.filled(
+    AgrovaData.quizQuestions.length,
+    null,
+  );
 
   void _selectOption(int optionIndex) {
     if (_selectedOption != null) return;
     final current = AgrovaData.quizQuestions[_index];
     setState(() {
       _selectedOption = optionIndex;
+      _selectedAnswers[_index] = optionIndex;
       if (optionIndex == current.correctIndex) {
         _score++;
       }
@@ -28,6 +34,16 @@ class _QuizScreenState extends State<QuizScreen> {
   void _next() {
     if (_index + 1 >= AgrovaData.quizQuestions.length) {
       setState(() => _finished = true);
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => QuizScoreScreen(
+            score: _score,
+            total: AgrovaData.quizQuestions.length,
+            selectedAnswers: List<int?>.from(_selectedAnswers),
+            onPlayAgain: _restart,
+          ),
+        ),
+      );
     } else {
       setState(() {
         _index++;
@@ -42,6 +58,9 @@ class _QuizScreenState extends State<QuizScreen> {
       _selectedOption = null;
       _score = 0;
       _finished = false;
+      for (var i = 0; i < _selectedAnswers.length; i++) {
+        _selectedAnswers[i] = null;
+      }
     });
   }
 
@@ -86,6 +105,21 @@ class _QuizScreenState extends State<QuizScreen> {
                     ),
                     const SizedBox(height: 22),
                     FilledButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => QuizScoreScreen(
+                            score: _score,
+                            total: total,
+                            selectedAnswers: List<int?>.from(_selectedAnswers),
+                            onPlayAgain: _restart,
+                          ),
+                        ),
+                      ),
+                      icon: const Icon(Icons.fact_check_rounded),
+                      label: const Text('View Score & Activities'),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton.icon(
                       onPressed: _restart,
                       icon: const Icon(Icons.replay_rounded),
                       label: const Text('Play Again'),
