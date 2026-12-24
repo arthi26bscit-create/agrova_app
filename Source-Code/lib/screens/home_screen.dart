@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/agrova_data.dart';
 import '../models/tradition_models.dart';
+import 'saved_screen.dart';
 import 'tradition_detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -48,7 +49,18 @@ class HomeScreen extends StatelessWidget {
           actions: [
             IconButton(
               tooltip: 'Saved traditions',
-              onPressed: () => onNavigateTab(4),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => SavedScreen(
+                    savedIds: savedIds,
+                    onToggleSave: onToggleSave,
+                    onExploreTap: () {
+                      Navigator.of(context).pop();
+                      onNavigateTab(1);
+                    },
+                  ),
+                ),
+              ),
               icon: Badge(
                 isLabelVisible: savedIds.isNotEmpty,
                 label: Text('${savedIds.length}'),
@@ -102,8 +114,8 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _NavTile(
-                      icon: Icons.explore_rounded,
-                      label: 'Explore',
+                      icon: Icons.agriculture_rounded,
+                      label: 'Traditions',
                       subtitle: '7 practices',
                       color: const Color(0xFF2E6F40),
                       onTap: () => onNavigateTab(1),
@@ -112,10 +124,10 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _NavTile(
-                      icon: Icons.calendar_month_rounded,
-                      label: 'Calendar',
+                      icon: Icons.celebration_rounded,
+                      label: 'Culture',
                       subtitle: '4 seasons',
-                      color: const Color(0xFFB85D3B),
+                      color: const Color(0xFF6D4C41),
                       onTap: () => onNavigateTab(2),
                     ),
                   ),

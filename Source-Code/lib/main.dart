@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'screens/about_screen.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/quiz_screen.dart';
-import 'screens/saved_screen.dart';
 import 'theme/agrova_theme.dart';
 
 void main() {
@@ -65,10 +65,9 @@ class _AgrovaShellState extends State<AgrovaShell> {
       ),
       const CalendarScreen(),
       const QuizScreen(),
-      SavedScreen(
-        savedIds: _savedIds,
-        onToggleSave: _toggleSave,
-        onExploreTap: () => _goToTab(1),
+      AboutScreen(
+        savedCount: _savedIds.length,
+        onExploreTraditions: () => _goToTab(1),
       ),
     ];
 
@@ -87,14 +86,14 @@ class _AgrovaShellState extends State<AgrovaShell> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore_rounded),
-            label: 'Explore',
+            icon: Icon(Icons.agriculture_outlined),
+            selectedIcon: Icon(Icons.agriculture_rounded),
+            label: 'Traditions',
           ),
           NavigationDestination(
-            icon: Icon(Icons.calendar_month_outlined),
-            selectedIcon: Icon(Icons.calendar_month_rounded),
-            label: 'Calendar',
+            icon: Icon(Icons.celebration_outlined),
+            selectedIcon: Icon(Icons.celebration_rounded),
+            label: 'Culture',
           ),
           NavigationDestination(
             icon: Icon(Icons.quiz_outlined),
@@ -102,9 +101,9 @@ class _AgrovaShellState extends State<AgrovaShell> {
             label: 'Quiz',
           ),
           NavigationDestination(
-            icon: Icon(Icons.bookmark_outline_rounded),
-            selectedIcon: Icon(Icons.bookmark_rounded),
-            label: 'Saved',
+            icon: Icon(Icons.info_outline_rounded),
+            selectedIcon: Icon(Icons.info_rounded),
+            label: 'About',
           ),
         ],
       ),
