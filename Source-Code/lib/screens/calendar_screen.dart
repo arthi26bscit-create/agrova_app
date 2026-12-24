@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/agrova_data.dart';
+import 'farming_festivals_screen.dart';
 import 'pongal_festival_screen.dart';
 import 'tamil_nadu_culture_screen.dart';
 
@@ -53,6 +54,24 @@ class CalendarScreen extends StatelessWidget {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => const PongalFestivalScreen(),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            color: theme.colorScheme.primaryContainer,
+            child: ListTile(
+              leading: const Icon(Icons.celebration_rounded),
+              title: const Text(
+                'Farming Festivals',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: const Text('Traditional festivals, village culture & descriptions'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const FarmingFestivalsScreen(),
                 ),
               ),
             ),
